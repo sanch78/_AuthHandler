@@ -133,7 +133,7 @@ class AuthHandler {
     
     sessionTimeout (secs) {
 
-        if (this._getCookie('ah_auth_allow_persistent') === '1') return;
+        if (this.allowPersistentLogin === true && this._getCookie('ah_auth_allow_persistent') === '1') return;
 
         if (secs) this.sessionExpiryTimeoutSecs = secs;
 
