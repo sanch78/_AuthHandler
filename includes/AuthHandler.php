@@ -1189,6 +1189,7 @@ class AuthHandler
         $persist = isset($_COOKIE['ah_auth_allow_persistent']) && $_COOKIE['ah_auth_allow_persistent'] === '1';
         $cookie_lifetime   = $persist ? 86400 * ($this->config['session_cookie_lifetime_days'] ?? 365) : 0;
         $inactivity_limit  = $persist ? 86400 * 365 : $this->config['session_expiry_timeout_secs'];
+        // Fails silently where the host locks the value (php_admin_value).
         ini_set('session.gc_maxlifetime', (string)$inactivity_limit);
 
         if (!$doDestroy) session_start([
@@ -1196,8 +1197,7 @@ class AuthHandler
             'cookie_lifetime' => $cookie_lifetime,
             'cookie_path' => $this->config['session_cookie_path'] ?? '/',
             'cookie_secure' => true,            
-            'cookie_httponly' => false, 
-            'gc_maxlifetime' => $inactivity_limit
+            'cookie_httponly' => false
         ]);
 
         if ($doDestroy || time() - ($_SESSION['last_activity'] ?? 0) > $inactivity_limit) {
@@ -1208,8 +1208,7 @@ class AuthHandler
                 'cookie_lifetime' => $cookie_lifetime,
                 'cookie_path' => $this->config['session_cookie_path'] ?? '/',
                 'cookie_secure' => true,
-                'cookie_httponly' => false, 
-                'gc_maxlifetime' => $inactivity_limit
+                'cookie_httponly' => false
             ]);
         }
 
