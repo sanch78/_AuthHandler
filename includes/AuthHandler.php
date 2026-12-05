@@ -1198,7 +1198,7 @@ class AuthHandler
             'cookie_lifetime' => $cookie_lifetime,
             'cookie_path' => $this->config['session_cookie_path'] ?? '/',
             'cookie_secure' => true,            
-            'cookie_httponly' => false
+            'cookie_httponly' => true
         ]);
 
         if ($doDestroy || time() - ($_SESSION['last_activity'] ?? 0) > $inactivity_limit) {
@@ -1209,7 +1209,7 @@ class AuthHandler
                 'cookie_lifetime' => $cookie_lifetime,
                 'cookie_path' => $this->config['session_cookie_path'] ?? '/',
                 'cookie_secure' => true,
-                'cookie_httponly' => false
+                'cookie_httponly' => true
             ]);
         }
 

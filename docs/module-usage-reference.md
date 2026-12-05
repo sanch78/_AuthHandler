@@ -100,6 +100,8 @@ Typical consumer-side pattern:
 - `session_cookie_path`: cookie path restriction
 - `allow_persistent_login`: enables the keep-me-logged-in option
 
+When `auto_session` starts the session, its cookie is always Secure and HttpOnly, so browser scripts cannot read it.
+
 ### UI and lifecycle settings
 
 - `allow_registration`: allow or disable registration
